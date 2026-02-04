@@ -1,0 +1,19 @@
+{
+  "name": "travel-list-icons-generator",
+  "version": "1.0.0",
+  "description": "Generate TabBar icons using Nano Banana Pro API",
+  "main": "generate-icons.js",
+  "scripts": {
+    "generate-icons": "node generate-icons.js"
+  },
+  "keywords": [
+    "icons",
+    "generator",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}

@@ -1,0 +1,442 @@
+/* pages/category/category.wxss */
+
+.category-container {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 类别菜单包裹器 */
+.category-menu-wrapper {
+  background: #FFFFFF;
+  border-bottom: 1rpx solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 菜单头部 */
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  transition: background-color 0.2s ease;
+}
+
+.menu-header:active {
+  background: var(--primary-light);
+}
+
+.menu-title {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.menu-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.menu-arrow {
+  transition: transform 0.3s ease;
+  padding: 4rpx;
+}
+
+.menu-arrow.expanded {
+  transform: rotate(180deg);
+}
+
+.arrow-icon {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+/* 类别列表 */
+.category-list {
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.category-list.hide {
+  max-height: 0;
+}
+
+.category-list.show {
+  max-height: 600rpx;
+  border-top: 1rpx solid var(--border-color);
+}
+
+.category-option {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+.category-option:active {
+  background: var(--primary-light);
+}
+
+.category-option.active {
+  background: var(--primary-light);
+}
+
+.category-option-icon {
+  font-size: 30rpx;
+  width: 40rpx;
+  text-align: center;
+  line-height: 1;
+}
+
+.category-option-name {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+.category-option.active .category-option-name {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.category-option-progress {
+  font-size: 22rpx;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.category-option-check {
+  font-size: 24rpx;
+  color: var(--primary-color);
+  margin-left: 6rpx;
+}
+
+/* 进度信息条 */
+.category-progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  padding: 12rpx 24rpx;
+  background: var(--primary-light);
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.progress-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.progress-label {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+/* 清单列表 */
+.items-list {
+  flex: 1;
+  padding: 24rpx 0 160rpx;
+}
+
+.item-swipe-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.item-swipe-wrapper:last-child {
+  border-bottom: none;
+}
+
+.item-content-wrapper {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.item-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  min-height: 60rpx;
+}
+
+/* 复选框 */
+.checkbox {
+  width: 34rpx;
+  height: 34rpx;
+  border: 2rpx solid var(--text-secondary);
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.checkbox.checked {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.check-icon {
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* 物品信息 */
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.item-name.checked {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.item-note {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}
+
+/* 删除按钮 */
+.delete-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 120rpx;
+  height: 100%;
+  background: var(--danger-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+.delete-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: var(--text-secondary);
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.add-btn {
+  width: 100%;
+  height: 88rpx;
+  background: var(--primary-color);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.add-btn::after {
+  border: none;
+}
+
+.add-icon {
+  font-size: 40rpx;
+  font-weight: 300;
+}
+
+/* 弹窗样式 */
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.dialog-content {
+  width: 100%;
+  max-width: 500rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.dialog-small {
+  max-width: 420rpx;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.dialog-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dialog-close {
+  font-size: 40rpx;
+  color: var(--text-tertiary);
+  padding: 8rpx;
+}
+
+.dialog-body {
+  padding: 32rpx;
+}
+
+/* 表单样式 */
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: var(--primary-light);
+  border: none;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx 24rpx;
+  background: var(--primary-light);
+  border: none;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.dialog-footer {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 32rpx 32rpx;
+}
+
+.dialog-btn {
+  flex: 1;
+  height: 80rpx;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  background: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.confirm-btn {
+  background: var(--primary-color);
+  color: #FFFFFF;
+}
+
+.delete-confirm-btn {
+  background: var(--danger-color);
+  color: #FFFFFF;
+}
+
+.dialog-btn::after {
+  border: none;
+}
+
+/* 删除确认文字 */
+.delete-confirm-text {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  line-height: 1.6;
+}

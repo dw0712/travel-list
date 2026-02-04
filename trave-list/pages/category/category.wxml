@@ -1,0 +1,142 @@
+<!--pages/category/category.wxml-->
+<view class="category-container">
+  <!-- 可下拉收起的类别菜单 -->
+  <view class="category-menu-wrapper">
+    <view class="menu-header" bindtap="toggleMenu">
+      <view class="menu-title">
+        <text class="menu-icon">{{currentCategoryIcon}}</text>
+        <text class="menu-text">{{currentCategoryName}}</text>
+      </view>
+      <view class="menu-arrow {{menuExpanded ? 'expanded' : ''}}">
+        <text class="arrow-icon">▼</text>
+      </view>
+    </view>
+
+    <!-- 类别列表 -->
+    <view class="category-list {{menuExpanded ? 'show' : 'hide'}}" catchtap="stopPropagation">
+      <view
+        class="category-option {{item.id === currentCategoryId ? 'active' : ''}}"
+        wx:for="{{allCategories}}"
+        wx:key="id"
+        bindtap="selectCategory"
+        data-id="{{item.id}}"
+      >
+        <text class="category-option-icon">{{item.icon}}</text>
+        <text class="category-option-name">{{item.name}}</text>
+        <text class="category-option-progress">{{item.checked}}/{{item.total}}</text>
+        <text class="category-option-check" wx:if="{{item.id === currentCategoryId}}">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进度信息 -->
+  <view class="category-progress-bar">
+    <text class="progress-text">{{currentCategoryProgress.checked}}/{{currentCategoryProgress.total}}</text>
+    <text class="progress-label">已完成</text>
+  </view>
+
+  <!-- 清单列表 -->
+  <scroll-view class="items-list" scroll-y enable-back-to-top catchtap="resetAllSwipes">
+    <view class="item-swipe-wrapper" wx:for="{{items}}" wx:key="id">
+      <view
+        class="item-content-wrapper"
+        style="transform: translateX({{item.translateX || 0}}rpx)"
+        bindtouchstart="touchStart"
+        bindtouchmove="touchMove"
+        bindtouchend="touchEnd"
+        data-index="{{index}}"
+      >
+        <view class="item-content" bindtap="toggleCheck" data-index="{{index}}" catchtap="stopPropagation">
+          <!-- 复选框 -->
+          <view class="checkbox {{item.checked ? 'checked' : ''}}">
+            <text class="check-icon" wx:if="{{item.checked}}">✓</text>
+          </view>
+
+          <!-- 物品信息 -->
+          <view class="item-info">
+            <text class="item-name {{item.checked ? 'checked' : ''}}">{{item.name}}</text>
+            <text class="item-note" wx:if="{{item.note}}">{{item.note}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 删除按钮 -->
+      <view class="delete-btn" catchtap="directDelete" data-index="{{index}}" data-id="{{item.id}}">
+        <text class="delete-text">删除</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{items.length === 0}}">
+      <text class="empty-icon">📦</text>
+      <text class="empty-text">暂无物品</text>
+      <text class="empty-hint">点击下方按钮添加物品</text>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="add-btn" bindtap="showAddDialog">
+      <text class="add-icon">+</text>
+      <text>添加物品</text>
+    </button>
+  </view>
+
+  <!-- 添加物品弹窗 -->
+  <view class="dialog-mask" wx:if="{{showAddDialog}}" bindtap="hideAddDialog">
+    <view class="dialog-content" catchtap="stopPropagation">
+      <view class="dialog-header">
+        <text class="dialog-title">添加物品</text>
+        <text class="dialog-close" bindtap="hideAddDialog">✕</text>
+      </view>
+
+      <view class="dialog-body">
+        <view class="form-item">
+          <text class="form-label">物品名称</text>
+          <input
+            class="form-input"
+            placeholder="请输入物品名称"
+            value="{{newItem.name}}"
+            bindinput="onNameInput"
+            maxlength="20"
+          />
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">补充说明（选填）</text>
+          <textarea
+            class="form-textarea"
+            placeholder="请输入补充说明"
+            value="{{newItem.note}}"
+            bindinput="onNoteInput"
+            maxlength="50"
+            auto-height
+          />
+        </view>
+      </view>
+
+      <view class="dialog-footer">
+        <button class="dialog-btn cancel-btn" bindtap="hideAddDialog">取消</button>
+        <button class="dialog-btn confirm-btn" bindtap="confirmAdd">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 删除确认弹窗 -->
+  <view class="dialog-mask" wx:if="{{showDeleteDialog}}" bindtap="hideDeleteDialog">
+    <view class="dialog-content dialog-small" catchtap="stopPropagation">
+      <view class="dialog-header">
+        <text class="dialog-title">确认删除</text>
+      </view>
+
+      <view class="dialog-body">
+        <text class="delete-confirm-text">确定要删除"{{deleteTarget.name}}"吗？</text>
+      </view>
+
+      <view class="dialog-footer">
+        <button class="dialog-btn cancel-btn" bindtap="hideDeleteDialog">取消</button>
+        <button class="dialog-btn delete-confirm-btn" bindtap="confirmDelete">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
