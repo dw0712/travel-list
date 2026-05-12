@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 \"C:/Users/Administrator/.claude/skills/ui-ux-pro-max/scripts/search.py\" \"pregnancy prenatal education story music relaxation warm gentle\" --design-system -p \"孕期早教故事机\" -f markdown)",
+      "Bash(ls \"C:/Users/Administrator/.claude/skills/ui-ux-pro-max/scripts/\")",
+      "Read(//c/Users/Administrator/.claude/skills/ui-ux-pro-max/**)",
+      "Bash(ls ~/.claude/skills/)",
+      "Read(//c/Users/Administrator/.claude/skills/**)",
+      "Bash(dir \"C:\\\\Users\\\\Administrator\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\")",
+      "Bash(python search.py --help)",
+      "Bash(python scripts/search.py --help)",
+      "Bash(python ~/.claude/skills/ui-ux-pro-max/scripts/search.py --help)",
+      "Bash(python C:/Users/Administrator/.claude/skills/ui-ux-pro-max/scripts/search.py --help)",
+      "Bash(ls -la /e/测试/.git 2>/dev/null && echo \"Git repo in parent\" || ls -la .git 2>/dev/null && echo \"Git repo in current\" || echo \"No .git found\")",
+      "Read(//e/测试/.git/**)"
+    ]
+  }
+}

@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>孕期早教故事机</title>
+    <style>
+        /* ========================================
+           设计系统 - Design Tokens
+           ======================================== */
+        :root {
+            /* 品牌色 - 暖粉桃色系 */
+            --color-primary: #FF9EB5;
+            --color-primary-light: #FFD4E0;
+            --color-primary-dark: #E87A98;
+            --color-secondary: #B8E0D2;
+            --color-accent: #FFE4A0;
+
+            /* 中性色 */
+            --color-bg-base: #FFF9FA;
+            --color-bg-card: #FFFFFF;
+            --color-bg-elevated: #FFFBFC;
+            --color-text-primary: #5D4A55;
+            --color-text-secondary: #8B7682;
+            --color-text-tertiary: #B8A6B0;
+            --color-border: #F0E8EC;
+            --color-border-soft: #FAF4F7;
+
+            /* 语义色 */
+            --color-success: #A8D8BA;
+            --color-playing: #FF9EB5;
+            --color-paused: #C5C5C5;
+
+            /* 阴影 - 柔和新拟态 */
+            --shadow-soft: 8px 8px 16px rgba(200, 180, 190, 0.4),
+                          -8px -8px 16px rgba(255, 255, 255, 0.8);
+            --shadow-inset: inset 4px 4px 8px rgba(200, 180, 190, 0.3),
+                           inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+            --shadow-card: 0 4px 20px rgba(255, 158, 181, 0.15);
+            --shadow-floating: 0 8px 30px rgba(255, 158, 181, 0.25);
+
+            /* 圆角 */
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+            --radius-full: 9999px;
+
+            /* 间距 - 8px 基准 */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+
+            /* 字体 */
+            --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+            /* 字体大小 */
+            --text-xs: 12px;
+            --text-sm: 14px;
+            --text-base: 16px;
+            --text-lg: 18px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 28px;
+            --text-4xl: 32px;
+
+            /* 动画 */
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --duration-slow: 350ms;
+            --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* 深色模式 */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-bg-base: #1A1618;
+                --color-bg-card: #252022;
+                --color-bg-elevated: #2D2729;
+                --color-text-primary: #F5E8EC;
+                --color-text-secondary: #C8B8C0;
+                --color-text-tertiary: #8B7682;
+                --color-border: #3D3539;
+                --color-border-soft: #2D2729;
+
+                --shadow-soft: 8px 8px 16px rgba(0, 0, 0, 0.4),
+                              -4px -4px 12px rgba(60, 50, 55, 0.3);
+                --shadow-inset: inset 4px 4px 8px rgba(0, 0, 0, 0.3),
+                               inset -4px -4px 8px rgba(60, 50, 55, 0.2);
+            }
+        }
+
+        /* ========================================
+           基础重置 & 布局
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--color-bg-base);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           容器
+           ======================================== */
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: var(--color-bg-base);
+            position: relative;
+            padding-bottom: 180px;
+        }
+
+        /* ========================================
+           顶部导航
+           ======================================== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--color-bg-base);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: var(--space-md) var(--space-lg);
+            border-bottom: 1px solid var(--color-border-soft);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-title {
+            font-size: var(--text-xl);
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .header-icon-btn {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg-card);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-soft);
+            border: none;
+            color: var(--color-text-primary);
+        }
+
+        .header-icon-btn:active {
+            transform: scale(0.95);
+            box-shadow: var(--shadow-inset);
+        }
+
+        .header-icon-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* ========================================
+           孕期卡片
+           ======================================== */
+        .pregnancy-card {
+            margin: var(--space-lg);
+            padding: var(--space-xl);
+            background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-accent) 100%);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pregnancy-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .pregnancy-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .pregnancy-week {
+            font-size: var(--text-4xl);
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-xs);
+        }
+
+        .pregnancy-label {
+            font-size: var(--text-sm);
+            color: var(--color-text-primary);
+            opacity: 0.8;
+        }
+
+        .pregnancy-progress {
+            margin-top: var(--space-md);
+            height: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .pregnancy-progress-bar {
+            height: 100%;
+            background: var(--color-primary-dark);
+            border-radius: var(--radius-full);
+            width: 32%;
+            transition: width var(--duration-slow) var(--ease-soft);
+        }
+
+        .pregnancy-tip {
+            margin-top: var(--space-md);
+            font-size: var(--text-sm);
+            color: var(--color-text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .pregnancy-tip svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* ========================================
+           分类标签
+           ======================================== */
+        .category-section {
+            padding: 0 var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: var(--space-sm);
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: var(--space-xs);
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--color-bg-card);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-soft);
+            white-space: nowrap;
+        }
+
+        .category-chip:active {
+            transform: scale(0.95);
+        }
+
+        .category-chip.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 158, 181, 0.4);
+        }
+
+        /* ========================================
+           故事列表
+           ======================================== */
+        .story-section {
+            padding: 0 var(--space-lg);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .section-more {
+            font-size: var(--text-sm);
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .story-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .story-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--color-bg-card);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-soft);
+            border: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .story-card:active {
+            transform: scale(0.98);
+            box-shadow: var(--shadow-inset);
+        }
+
+        .story-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .story-cover svg {
+            width: 40px;
+            height: 40px;
+            color: var(--color-primary-dark);
+        }
+
+        .story-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .story-title {
+            font-size: var(--text-base);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-xs);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .story-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--text-xs);
+            color: var(--color-text-tertiary);
+        }
+
+        .story-tag {
+            padding: 2px var(--space-sm);
+            background: var(--color-border-soft);
+            border-radius: var(--radius-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .story-duration {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .story-duration svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .story-play-btn {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            border-radius: var(--radius-full);
+            box-shadow: 0 4px 12px rgba(255, 158, 181, 0.4);
+            transition: all var(--duration-fast) var(--ease-soft);
+            flex-shrink: 0;
+        }
+
+        .story-card:active .story-play-btn {
+            transform: scale(0.9);
+        }
+
+        .story-play-btn svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+            margin-left: 2px;
+        }
+
+        .story-card.playing .story-play-btn {
+            background: var(--color-secondary);
+        }
+
+        /* ========================================
+           底部播放栏
+           ======================================== */
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: var(--color-bg-elevated);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-top: 1px solid var(--color-border-soft);
+            padding: var(--space-md) var(--space-lg);
+            padding-bottom: max(var(--space-md), env(safe-area-inset-bottom));
+            z-index: 200;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .player-cover {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .player-cover.paused {
+            animation: none;
+        }
+
+        .player-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .player-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .player-title {
+            font-size: var(--text-base);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .player-artist {
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .player-like-btn {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg-card);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-soft);
+            border: none;
+            flex-shrink: 0;
+        }
+
+        .player-like-btn:active {
+            transform: scale(0.9);
+            box-shadow: var(--shadow-inset);
+        }
+
+        .player-like-btn svg {
+            width: 22px;
+            height: 22px;
+            color: var(--color-text-tertiary);
+            transition: color var(--duration-fast);
+        }
+
+        .player-like-btn.liked svg {
+            color: #FF6B8A;
+            fill: #FF6B8A;
+        }
+
+        .player-progress-area {
+            margin-bottom: var(--space-md);
+        }
+
+        .player-progress {
+            height: 6px;
+            background: var(--color-border);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .player-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            border-radius: var(--radius-full);
+            width: 35%;
+            position: relative;
+        }
+
+        .player-progress-bar::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--color-bg-card);
+            border: 3px solid var(--color-primary);
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .player-times {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-sm);
+            font-size: var(--text-xs);
+            color: var(--color-text-tertiary);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-lg);
+        }
+
+        .player-control-btn {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-soft);
+            color: var(--color-text-primary);
+        }
+
+        .player-control-btn:active {
+            transform: scale(0.9);
+        }
+
+        .player-control-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .player-play-btn-main {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            border-radius: var(--radius-full);
+            box-shadow: 0 8px 20px rgba(255, 158, 181, 0.4);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-soft);
+            border: none;
+        }
+
+        .player-play-btn-main:active {
+            transform: scale(0.95);
+        }
+
+        .player-play-btn-main svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+            margin-left: 2px;
+        }
+
+        .player-play-btn-main.playing svg {
+            margin-left: 0;
+        }
+
+        /* ========================================
+           底部导航
+           ======================================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(100%);
+            width: 100%;
+            max-width: 430px;
+            background: var(--color-bg-elevated);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-top: 1px solid var(--color-border-soft);
+            padding: var(--space-sm) var(--space-lg);
+            padding-bottom: max(var(--space-sm), env(safe-area-inset-bottom));
+            z-index: 150;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .bottom-nav.hidden {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: var(--space-sm);
+            text-decoration: none;
+            color: var(--color-text-tertiary);
+            transition: color var(--duration-fast);
+            min-width: 60px;
+        }
+
+        .nav-item.active {
+            color: var(--color-primary);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-item span {
+            font-size: var(--text-xs);
+            font-weight: 500;
+        }
+
+        /* ========================================
+           动画
+           ======================================== */
+        @media (prefers-reduced-motion: no-preference) {
+            .story-card {
+                animation: fadeInUp 0.4s ease-out backwards;
+            }
+
+            .story-card:nth-child(1) { animation-delay: 0.05s; }
+            .story-card:nth-child(2) { animation-delay: 0.1s; }
+            .story-card:nth-child(3) { animation-delay: 0.15s; }
+            .story-card:nth-child(4) { animation-delay: 0.2s; }
+
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        /* ========================================
+           无障碍
+           ======================================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ========================================
+           响应式调整
+           ======================================== */
+        @media (max-width: 375px) {
+            .story-cover {
+                width: 70px;
+                height: 70px;
+            }
+
+            .pregnancy-week {
+                font-size: var(--text-3xl);
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 600px) {
+            .app-container {
+                padding-bottom: 140px;
+            }
+
+            .pregnancy-card {
+                padding: var(--space-md) var(--space-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">孕期故事机</h1>
+                <button class="header-icon-btn" aria-label="设置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6m5.3-10.3l-4.2 4.2m0 4.2l4.2 4.2M23 12h-6m-6 0H1m10.3-5.3l-4.2 4.2m0 0l-4.2 4.2"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- 孕期进度卡片 -->
+        <section class="pregnancy-card" aria-label="孕期进度">
+            <div class="pregnancy-content">
+                <div class="pregnancy-week">12周+3天</div>
+                <div class="pregnancy-label">宝宝正在健康成长中</div>
+                <div class="pregnancy-progress" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100">
+                    <div class="pregnancy-progress-bar"></div>
+                </div>
+                <div class="pregnancy-tip">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span>本周推荐：轻柔的古典音乐有助于宝宝听觉发育</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类标签 -->
+        <nav class="category-section" aria-label="故事分类">
+            <div class="category-scroll">
+                <button class="category-chip active" aria-pressed="true">全部</button>
+                <button class="category-chip" aria-pressed="false">睡前故事</button>
+                <button class="category-chip" aria-pressed="false">古典音乐</button>
+                <button class="category-chip" aria-pressed="false">儿歌</button>
+                <button class="category-chip" aria-pressed="false">自然白噪音</button>
+                <button class="category-chip" aria-pressed="false">唐诗宋词</button>
+            </div>
+        </nav>
+
+        <!-- 故事列表 -->
+        <main class="story-section">
+            <div class="section-header">
+                <h2 class="section-title">为您推荐</h2>
+                <a href="#" class="section-more">
+                    查看全部
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="story-list">
+                <!-- 故事卡片 1 -->
+                <button class="story-card playing" aria-label="播放 小王子之旅">
+                    <div class="story-cover">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+                        </svg>
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">小王子之旅</h3>
+                        <div class="story-meta">
+                            <span class="story-tag">睡前故事</span>
+                            <span class="story-duration">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                                15分钟
+                            </span>
+                        </div>
+                    </div>
+                    <div class="story-play-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 4l12 8-12 8V4z"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- 故事卡片 2 -->
+                <button class="story-card" aria-label="播放 莫扎特摇篮曲">
+                    <div class="story-cover" style="background: linear-gradient(135deg, #B8E0D2 0%, #A8D8EA 100%);">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                        </svg>
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">莫扎特摇篮曲</h3>
+                        <div class="story-meta">
+                            <span class="story-tag">古典音乐</span>
+                            <span class="story-duration">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                                8分钟
+                            </span>
+                        </div>
+                    </div>
+                    <div class="story-play-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- 故事卡片 3 -->
+                <button class="story-card" aria-label="播放 森林之声">
+                    <div class="story-cover" style="background: linear-gradient(135deg, #FFE4A0 0%, #FFD4E0 100%);">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4.03 12.03C4 12.35 4 12.67 4 13c0 3.53 2.61 6.43 6 6.92V21h2v-2c4-.42 7-2.75 7-6h-2c0 2.25-2.25 4-5 4v-5c2.5-.75 4-2.38 4-4 0-2.64-2.05-4.78-4.64-4.97L11 2H9v2.03c-3.21.43-5.78 2.66-5.98 5.99l.01.01zM9 17c-2.21-.25-4-1.93-4-4 0-2.07 1.79-3.75 4-4v8zm6-4c0 2.07-1.79 3.75-4 4V9c2.21.25 4 1.93 4 4z"/>
+                        </svg>
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">森林之声 · 自然白噪音</h3>
+                        <div class="story-meta">
+                            <span class="story-tag">助眠</span>
+                            <span class="story-duration">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                                30分钟
+                            </span>
+                        </div>
+                    </div>
+                    <div class="story-play-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- 故事卡片 4 -->
+                <button class="story-card" aria-label="播放 春晓等唐诗">
+                    <div class="story-cover" style="background: linear-gradient(135deg, #D4E0FF 0%, #B8E0D2 100%);">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                        </svg>
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">春晓等唐诗精选</h3>
+                        <div class="story-meta">
+                            <span class="story-tag">唐诗宋词</span>
+                            <span class="story-duration">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                                20分钟
+                            </span>
+                        </div>
+                    </div>
+                    <div class="story-play-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+        </main>
+
+        <!-- 底部播放栏 -->
+        <div class="player-bar" role="region" aria-label="播放控制">
+            <div class="player-info">
+                <div class="player-cover">
+                    <svg viewBox="0 0 24 24" fill="currentColor" style="width: 28px; height: 28px;">
+                        <path d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/>
+                    </svg>
+                </div>
+                <div class="player-details">
+                    <div class="player-title">小王子之旅</div>
+                    <div class="player-artist">温柔女声 · 睡前故事</div>
+                </div>
+                <button class="player-like-btn" aria-label="收藏">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="player-progress-area">
+                <div class="player-progress" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                    <div class="player-progress-bar"></div>
+                </div>
+                <div class="player-times">
+                    <span>5:24</span>
+                    <span>15:00</span>
+                </div>
+            </div>
+
+            <div class="player-controls">
+                <button class="player-control-btn" aria-label="上一首">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                    </svg>
+                </button>
+                <button class="player-play-btn-main" aria-label="暂停">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                </button>
+                <button class="player-control-btn" aria-label="下一首">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 底部导航（隐藏状态，播放时显示） -->
+        <nav class="bottom-nav hidden" role="navigation" aria-label="主导航">
+            <a href="#" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span>首页</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <span>发现</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>收藏</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span>我的</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        // 简单的交互逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            // 分类标签切换
+            const categoryChips = document.querySelectorAll('.category-chip');
+            categoryChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    categoryChips.forEach(c => {
+                        c.classList.remove('active');
+                        c.setAttribute('aria-pressed', 'false');
+                    });
+                    this.classList.add('active');
+                    this.setAttribute('aria-pressed', 'true');
+                });
+            });
+
+            // 故事卡片点击
+            const storyCards = document.querySelectorAll('.story-card');
+            storyCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    storyCards.forEach(c => c.classList.remove('playing'));
+                    this.classList.add('playing');
+                });
+            });
+
+            // 播放按钮
+            const playBtnMain = document.querySelector('.player-play-btn-main');
+            const playerCover = document.querySelector('.player-cover');
+            let isPlaying = true;
+
+            playBtnMain.addEventListener('click', function() {
+                isPlaying = !isPlaying;
+                this.classList.toggle('playing', isPlaying);
+
+                if (isPlaying) {
+                    this.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+                    this.setAttribute('aria-label', '暂停');
+                    playerCover.classList.remove('paused');
+                } else {
+                    this.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+                    this.setAttribute('aria-label', '播放');
+                    playerCover.classList.add('paused');
+                }
+            });
+
+            // 收藏按钮
+            const likeBtn = document.querySelector('.player-like-btn');
+            likeBtn.addEventListener('click', function() {
+                this.classList.toggle('liked');
+            });
+        });
+    </script>
+</body>
+</html>
